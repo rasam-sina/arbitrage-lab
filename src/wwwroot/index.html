@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Arbitrage Lab</title>
+  <link href="style.css" rel="stylesheet">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><span class="mark" aria-hidden="true">⇄</span>Arbitrage Lab</strong>
+      <span class="tag">Paper market</span>
+    </header>
+    <h1>Beyond the top quote</h1>
+    <p class="intro">Walk two fictional order books. Raise the fee to see which fills disappear.</p>
+    <p id="error" role="alert"></p>
+    <section class="controls">
+      <label>Fee per side <b id="rate"></b><input type="range" min="0" max="120" value="15" id="fee"></label>
+      <label>Buying power<input type="number" id="cash" min="0" max="100000000" value="2450"></label>
+      <label>Sell inventory<input type="number" id="units" min="0" max="1000000" value="20"></label>
+      <button id="reset">Reset</button>
+    </section>
+    <div class="books">
+      <section><small>Buy at North</small><h2>Asks</h2><div id="asks"></div></section>
+      <section><small>Sell at South</small><h2>Bids</h2><div id="bids"></div></section>
+      <section class="hero" aria-live="polite">
+        <small>Net result · USD</small><h2 id="net"></h2>
+        <div class="row line">Units filled<b id="filled"></b></div>
+        <div class="row line">Gross spread<b id="gross"></b></div>
+        <div class="row line">Total fees<b id="fees"></b></div>
+        <div class="row line">Buy cost incl. fee<b id="cost"></b></div>
+      </section>
+    </div>
+    <section class="row trail"><h2>Matched orders</h2><div id="fills"></div></section>
+    <footer>Local demo &nbsp; / &nbsp; Synthetic examples only</footer>
+  </main>
+</body>
+</html>
